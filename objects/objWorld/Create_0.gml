@@ -34,7 +34,10 @@ actionTech = "";
 actionList = [];
 aniCD = 0;
 aniCDMax = 30;
+messageLog = [];
+drawForwardChar = noone;
 
 
 xOff = choose(-1, 0, 1);
 yOff = choose(-1, 0, 1);
+

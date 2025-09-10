@@ -6,6 +6,8 @@ function mobGet(mm){
 		damMin: 1, damMax: 6,
 		hit: 0, ac: 10, ini: 0,
 		isPlayerChar: false,
+		defeatedShown: false,
+		meleeImg: effClaw,
 	}
 	
 	if(mm == imgMobCreep){

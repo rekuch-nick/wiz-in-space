@@ -33,7 +33,7 @@ if(state == State.menu){
 		}
 		
 		if(mouseInPrio){
-			for(var i=0; i<15; i++){
+			for(var i=0; i<array_length(mobs); i++){
 				if(mobs[i] == noone){ continue; }
 				var a = 700;
 				var b = 64 + (i * 130);

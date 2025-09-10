@@ -8,7 +8,7 @@ if(state == State.menu){
 		
 		draw_rectangle_color(a - 10, b, a + menuW, b + menuH, c_black, c_black, c_black, c_black, false);
 		
-		if(cursor == i){
+		if(cursor == i && aniCD < 1){
 			draw_set_alpha(.5);
 			
 			
@@ -54,7 +54,9 @@ if(state == State.menu){
 	
 	
 	
-	draw_text(10, 670, zoneProgress)
+	//draw_text(10, 670, zoneProgress) ///
+	
+	
 	/*
 	for(var i=0; i<array_length(party); i++){
 		if(party[i] == noone){

@@ -7,14 +7,15 @@ if(inWorld || drawParty){
 		var a = i < 3 ? 160 : 32;
 		if(!inWorld && a == 160){ a = 92; }
 		var b = 100;
-		if(i == 1 || i == 4){ b += 200; }
-		if(i == 2 || i == 5){ b += 400; }
+		if(i == 1 || i == 4){ b += 110; }
+		if(i == 2 || i == 5){ b += 220; }
 		if(!inWorld && (i == 1 || i == 4) ){ b = 164; }
 		if(!inWorld && (i == 2 || i == 5) ){ b = 228; }
 		
 		var c = party[i];
 		if(c == noone){ continue; }
 		
+		if(drawForwardChar == c){ a += 20; }
 		draw_sprite_stretched(c.img, 0, a, b, 64, 64);
 	}
 	
@@ -27,12 +28,13 @@ if(inWorld){
 	for(var i=0; i<6; i++){
 		var a = i < 3 ? 160 : 32;
 		var b = 100;
-		if(i == 1 || i == 4){ b += 200; }
-		if(i == 2 || i == 5){ b += 400; }
+		if(i == 1 || i == 4){ b += 110; }
+		if(i == 2 || i == 5){ b += 220; }
 		
 		var c = party[i];
 		if(c == noone){ continue; }
 		
+		if(drawForwardChar == c){ a += 20; }
 		
 		if(inBattle && state == State.menu && battleInputChar == i){
 			draw_set_alpha(random_range(.2, .4));
@@ -66,12 +68,14 @@ for(var i=0; i<array_length(mobs); i++){
 		b -= 650;
 	}
 	
-	if(selectingEnemy && cursor == i){
+	
+	if(selectingEnemy && cursor == i && aniCD < 1){
 		draw_rectangle_color(a + choose(-1, 0, 1), b + choose(-1, 0, 1), a + 64 + choose(-1, 0, 1), b + 64 + choose(-1, 0, 1), c_yellow, c_yellow, c_yellow, c_yellow, true);
 	}
 	
 	if(m.hp < 1){ continue; }
 	
+	if(drawForwardChar == m){ a -= 20; }
 	draw_sprite_stretched(m.img, 0, a, b, 64, 64);
 	//draw_text(a, b, m.slot);
 	b += 64;
@@ -82,3 +86,15 @@ for(var i=0; i<array_length(mobs); i++){
 	
 }
 
+
+
+
+
+
+draw_set_font(fntMenu);
+var n = 1;
+for(var i=0; i<array_length(messageLog); i++){
+	var c = messageLog[i].col;
+	n -= .04;
+	draw_text_color(10, 430 + i * 22, messageLog[i].str, c, c, c, c, n);
+}
